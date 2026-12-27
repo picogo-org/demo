@@ -1,0 +1,5 @@
+bpp: 4
+target: snes
+resources:
+  - range: [0, 255]
+    png: press-start-2p
