@@ -1,3 +1,6 @@
-/picogo/
+/picogo_pkg/
 /press_start_2p.chr
-*.nes
+
+/logo/main.bin
+/logo/main.bin.publish.lock
+/logo/.picogo-build-*/

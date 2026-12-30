@@ -9,10 +9,15 @@ Make sure `picogo` is on `PATH`. Run the scripts from `demo/apple2e`.
 | Linux / macOS | `./build.sh` | `./clean.sh` |
 | Windows Command Prompt | `build.bat` | `clean.bat` |
 
-The build runs `picogo tidy` to fetch the pinned [GitHub Apple IIe package](https://github.com/picogo-org/package/tree/979a650057299c8309f3146820e1c1393e78dde7/apple2e) into the ignored `picogo/` directory. Package sync needs Git and network access.
+The build runs `picogo tidy` to fetch the pinned [GitHub Apple IIe package](https://github.com/picogo-org/package/tree/979a650057299c8309f3146820e1c1393e78dde7/apple2e) into the ignored `picogo_pkg/` directory. Package sync needs Git and network access.
 
-The build creates seven `.po` files in this directory for `addpkg`,
-`cancatcatch`, `grpkg`, `primepkg`, `starpkg`, `tigerpkg`, and `tttpkg`.
+The logo demo needs a Picogo build with multi-line `//picogo:string` support.
+To build the CLI from this checkout, run `go build -o picogo ./cmd/picogo`
+from the repository root (use `-o picogo.exe` on Windows), then put that
+binary on `PATH` ahead of older installations.
+
+The build creates eight `.po` files in this directory for `addpkg`,
+`cancatcatch`, `grpkg`, `logo`, `primepkg`, `starpkg`, `tigerpkg`, and `tttpkg`.
 
 The clean script removes those outputs, intermediate binaries, publish lock
 files, and temporary build directories.
@@ -20,7 +25,7 @@ files, and temporary build directories.
 ## Test in an emulator
 
 With MAME, boot a generated disk image from drive 1. Run this command from the
-repository root. [MAME documentation](https://docs.mamedev.org/usingmame/usingmame.html)
+Apple IIe demo directory. [MAME documentation](https://docs.mamedev.org/usingmame/usingmame.html)
 
 ```sh
 mame apple2e -flop1 grpkg.po
@@ -43,6 +48,12 @@ seconds at 1 MHz.
 ## Notes
 
 - `primepkg` counts the primes through 255 and displays `PRIMES: 54` using the same Go source as the mp1000 demo.
+
+## PICOGO logo
+
+`logo` draws a 32×24 logo using `toy.Gr()`, `toy.Color()`, and `toy.Plot()`.
+`logo/main.go` embeds the original palette indices from `0` to `F`. Each source row is a `//picogo:string` directive. The compiler joins the rows
+into one read-only slice, which the demo reads in screen order. Boot `logo.po` to see the finished image.
 
 ## Animated GR color bars
 

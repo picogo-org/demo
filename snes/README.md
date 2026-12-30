@@ -11,10 +11,15 @@ Make sure `picogo` is on `PATH`. Run the scripts from `snes`.
 | Linux / macOS | `./build.sh` | `./clean.sh` |
 | Windows Command Prompt | `build.bat` | `clean.bat` |
 
-The build runs `picogo tidy` to fetch the pinned [GitHub SNES package](https://github.com/picogo-org/package/tree/979a650057299c8309f3146820e1c1393e78dde7/snes) into the ignored `picogo/` directory. Package sync needs Git and network access. The package supplies the embedded CHR font and SPC700 driver.
+The build runs `picogo tidy` to fetch the pinned [GitHub SNES package](https://github.com/picogo-org/package/tree/979a650057299c8309f3146820e1c1393e78dde7/snes) into the ignored `picogo_pkg/` directory. Package sync needs Git and network access. The package supplies the embedded CHR font and SPC700 driver.
 
-The build creates seven `.sfc` files in this directory for `addpkg`,
-`cancatcatch`, `grpkg`, `primepkg`, `starpkg`, `tigerpkg`, and `tttpkg`.
+The logo demo needs a Picogo build with multi-line `//picogo:string` support.
+To build the CLI from this checkout, run `go build -o picogo ./cmd/picogo`
+from the repository root (use `-o picogo.exe` on Windows), then put that
+binary on `PATH` ahead of older installations.
+
+The build creates eight `.sfc` files in this directory for `addpkg`,
+`cancatcatch`, `grpkg`, `logo`, `primepkg`, `starpkg`, `tigerpkg`, and `tttpkg`.
 
 The clean script removes those outputs, intermediate binaries, publish lock
 files, and temporary build directories.
@@ -26,6 +31,7 @@ files, and temporary build directories.
 | `tigerpkg` | `tigerpkg.sfc` | Go + SPC700 ASM | Repeats Two Tigers with `toy.PlayDemo()` |
 | `starpkg` | `starpkg.sfc` | Go + SPC700 ASM | Repeats Twinkle, Twinkle, Little Star with `toy.Play(melody)` |
 | `grpkg` | `grpkg.sfc` | Go | Animated color bars, Mode 1 with 4bpp BG1 |
+| `logo` | `logo.sfc` | Go | PICOGO logo on the 32×24 GR grid |
 | `primepkg` | `primepkg.sfc` | Go | Prime counter |
 | `addpkg` | `addpkg.sfc` | Go | Addition quiz |
 | `tttpkg` | `tttpkg.sfc` | Go | Tic-tac-toe |

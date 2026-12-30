@@ -1,2 +1,5 @@
-/picogo/
-*.sfc
+/picogo_pkg/
+
+/logo/main.bin
+/logo/main.bin.publish.lock
+/logo/.picogo-build-*/

@@ -11,10 +11,15 @@ Make sure `picogo` is on `PATH`. Run the scripts from `demo/pce`.
 | Linux / macOS | `./build.sh` | `./clean.sh` |
 | Windows Command Prompt | `build.bat` | `clean.bat` |
 
-The build runs `picogo tidy` to fetch the pinned [GitHub PCE package](https://github.com/picogo-org/package/tree/979a650057299c8309f3146820e1c1393e78dde7/pce) into the ignored `picogo/` directory. Package sync needs Git and network access. The GitHub toy package supplies the embedded CHR font.
+The build runs `picogo tidy` to fetch the pinned [GitHub PCE package](https://github.com/picogo-org/package/tree/979a650057299c8309f3146820e1c1393e78dde7/pce) into the ignored `picogo_pkg/` directory. Package sync needs Git and network access. The GitHub toy package supplies the embedded CHR font.
 
-The build creates seven `.pce` files in this directory for `addpkg`,
-`cancatcatch`, `grpkg`, `primepkg`, `starpkg`, `tigerpkg`, and `tttpkg`.
+The logo demo needs a Picogo build with multi-line `//picogo:string` support.
+To build the CLI from this checkout, run `go build -o picogo ./cmd/picogo`
+from the repository root (use `-o picogo.exe` on Windows), then put that
+binary on `PATH` ahead of older installations.
+
+The build creates eight `.pce` files in this directory for `addpkg`,
+`cancatcatch`, `grpkg`, `logo`, `primepkg`, `starpkg`, `tigerpkg`, and `tttpkg`.
 
 The clean script removes those outputs, intermediate binaries, publish lock
 files, and temporary build directories.
@@ -24,6 +29,7 @@ files, and temporary build directories.
 | Target | Output | Language | Description |
 |--------|--------|----------|-------------|
 | `grpkg` | `grpkg.pce` | Go | Native 4bpp tiles $F0–$FF, 32×24 animated color bars, shared 16-color palette |
+| `logo` | `logo.pce` | Go | PICOGO logo on the 32×24 GR grid |
 | `tigerpkg` | `tigerpkg.pce` | Go | Repeats Two Tigers with `toy.PlayDemo()` |
 | `starpkg` | `starpkg.pce` | Go | Repeats Twinkle, Twinkle, Little Star with `toy.Play(melody)` |
 | `primepkg` | `primepkg.pce` | Go | Prime counter |

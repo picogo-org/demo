@@ -12,7 +12,7 @@ picogo tidy
 if errorlevel 1 goto fail
 picogo yaml2chr -o press_start_2p.chr press_start_2p.yaml
 if errorlevel 1 goto fail
-for %%D in (addpkg cancatcatch grpkg primepkg starpkg tigerpkg tttpkg) do (
+for %%D in (addpkg cancatcatch grpkg logo primepkg starpkg tigerpkg tttpkg) do (
     if exist "%%D.nes" del /q "%%D.nes"
     if exist "%%D.nes" goto fail
     call :pack %%D

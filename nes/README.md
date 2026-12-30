@@ -9,6 +9,7 @@ picogo Go-subset NES demo collection, with package-based text and music examples
 | `tigerpkg/` | Repeats Two Tigers with `toy.PlayDemo()` |
 | `starpkg/` | Repeats Twinkle, Twinkle, Little Star with `toy.Play(melody)` |
 | `grpkg/` | Animated color bars using solid background tiles |
+| `logo/` | PICOGO logo on the 32×24 GR grid |
 | `addpkg/` | Addition quiz via the toy stack |
 | `tttpkg/` | Tic-tac-toe via the toy stack |
 | `primepkg/` | Prime counter via the toy stack |
@@ -28,6 +29,7 @@ timer range are rendered as rests.
 | `tigerpkg/main.go` | `tigerpkg.nes` | Play Two Tigers via `toy.PlayDemo()` |
 | `starpkg/main.go` | `starpkg.nes` | Play Twinkle, Twinkle, Little Star via `toy.Play(melody)` |
 | `grpkg/main.go` | `grpkg.nes` | Animated color bars using solid background tiles |
+| `logo/main.go` | `logo.nes` | PICOGO logo on the 32×24 GR grid |
 | `addpkg/main.go` | `addpkg.nes` | Addition quiz |
 | `tttpkg/main.go` | `tttpkg.nes` | Tic-tac-toe |
 | `primepkg/main.go` | `primepkg.nes` | Prime counter (54 primes in [2..254], shows `PRIMES: 54`) |
@@ -56,14 +58,22 @@ Make sure `picogo` is on `PATH`. Run the scripts from `demo/nes`.
 | Linux / macOS | `./build.sh` | `./clean.sh` |
 | Windows Command Prompt | `build.bat` | `clean.bat` |
 
-The build runs `picogo tidy` to fetch the pinned [GitHub NES package](https://github.com/picogo-org/package/tree/979a650057299c8309f3146820e1c1393e78dde7/nes) into the ignored `picogo/` directory. Package sync needs Git and network access.
+The build runs `picogo tidy` to fetch the pinned [GitHub NES package](https://github.com/picogo-org/package/tree/979a650057299c8309f3146820e1c1393e78dde7/nes) into the ignored `picogo_pkg/` directory. Package sync needs Git and network access.
 
-The build creates seven `.nes` files in this directory for `addpkg`,
-`cancatcatch`, `grpkg`, `primepkg`, `starpkg`, `tigerpkg`, and `tttpkg`. It also
+The logo demo needs a Picogo build with multi-line `//picogo:string` support.
+To build the CLI from this checkout, run `go build -o picogo ./cmd/picogo`
+from the repository root (use `-o picogo.exe` on Windows), then put that
+binary on `PATH` ahead of older installations.
+
+The build creates eight `.nes` files in this directory for `addpkg`,
+`cancatcatch`, `grpkg`, `logo`, `primepkg`, `starpkg`, `tigerpkg`, and `tttpkg`. It also
 regenerates `press_start_2p.chr`.
 
 The clean script removes the ROMs, the generated CHR, intermediate binaries,
 publish lock files, and temporary build directories.
+
+The `logo` demo uses the NES `toy` graphics palette, which maps the 16
+input pen numbers to four visible colors.
 
 ## Test in an emulator
 

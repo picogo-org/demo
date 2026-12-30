@@ -9,7 +9,7 @@ fi
 
 picogo tidy
 picogo yaml2chr -o press_start_2p.chr press_start_2p.yaml
-for demo in addpkg cancatcatch grpkg primepkg starpkg tigerpkg tttpkg; do
+for demo in addpkg cancatcatch grpkg logo primepkg starpkg tigerpkg tttpkg; do
     rm -f -- "$demo.nes"
     set --
     case "$demo" in

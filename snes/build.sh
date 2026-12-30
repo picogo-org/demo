@@ -8,7 +8,7 @@ if ! command -v picogo >/dev/null 2>&1; then
 fi
 
 picogo tidy
-for demo in addpkg cancatcatch grpkg primepkg starpkg tigerpkg tttpkg; do
+for demo in addpkg cancatcatch grpkg logo primepkg starpkg tigerpkg tttpkg; do
     rm -f -- "$demo.sfc"
     set --
     case "$demo" in

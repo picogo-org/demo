@@ -123,7 +123,7 @@ func changeLane(runner, request uint8) bool {
 	x := runnerX[runner]
 	y := runnerY[runner]
 
-	// Inward moves toward the maze centre, outward away from it; the
+	// Inward moves toward the maze center, outward away from it; the
 	// sign flips between the top/bottom and left/right edges.
 	if (x == 9 || x == 22) && y == edge {
 		if request == outward {

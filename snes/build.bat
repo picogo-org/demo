@@ -10,7 +10,7 @@ if errorlevel 1 (
 
 picogo tidy
 if errorlevel 1 goto fail
-for %%D in (addpkg cancatcatch grpkg primepkg starpkg tigerpkg tttpkg) do (
+for %%D in (addpkg cancatcatch grpkg logo primepkg starpkg tigerpkg tttpkg) do (
     if exist "%%D.sfc" del /q "%%D.sfc"
     if exist "%%D.sfc" goto fail
     call :pack %%D

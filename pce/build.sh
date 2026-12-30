@@ -8,7 +8,7 @@ if ! command -v picogo >/dev/null 2>&1; then
 fi
 
 picogo tidy
-for demo in addpkg cancatcatch grpkg primepkg starpkg tigerpkg tttpkg; do
+for demo in addpkg cancatcatch grpkg logo primepkg starpkg tigerpkg tttpkg; do
     rm -f -- "$demo.pce"
     picogo packer pce -o "$demo.pce" "$demo/main.go"
 done
